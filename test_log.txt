@@ -1,0 +1,14 @@
+test_dp_equals_bruteforce (test_all.Knapsack.test_dp_equals_bruteforce) ... ok
+test_greedy_is_feasible_and_not_better (test_all.Knapsack.test_greedy_is_feasible_and_not_better) ... ok
+test_all_parcels_planned_once_within_capacity (test_all.Pipeline.test_all_parcels_planned_once_within_capacity) ... ok
+test_cache_does_not_change_result (test_all.Pipeline.test_cache_does_not_change_result) ... ok
+test_oversize_parcel_flagged (test_all.Pipeline.test_oversize_parcel_flagged) ... ok
+test_dijkstra_vs_floyd_warshall (test_all.Routing.test_dijkstra_vs_floyd_warshall) ... ok
+test_tsp (test_all.Routing.test_tsp) ... ok
+test_match_builtin (test_all.Sorting.test_match_builtin) ... ok
+test_merge_sort_stable (test_all.Sorting.test_merge_sort_stable) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.037s
+
+OK

@@ -1,0 +1,75 @@
+==============================================================================
+DATASET 'small': 15 parcels, 12 nodes, 25 roads, van capacity 40 kg
+==============================================================================
+
+==============================================================================
+PHASE 2a - PRIORITISATION (merge sort: earliest deadline, then priority)
+==============================================================================
+rank     id deadline_h prio    kg  dest value
+   1  P0010        4.7    1   2.4     5    49
+   2  P0015       12.7    1   2.2     4    33
+   3  P0006       14.4    1   1.3    11    29
+   4  P0013       14.8    3   9.9     7    48
+   5  P0008       15.1    3  11.9     7    48
+   6  P0001       15.2    2  10.6     2    38
+   7  P0007       16.2    2   1.2    10    36
+   8  P0014       19.5    2  11.8     4    29
+   9  P0011       20.0    1   2.0     8    18
+  10  P0005       24.8    1   4.4     8    10
+  ... 5 more
+
+==============================================================================
+DP TABLE DEMO (toy instance: capacity 10 kg-units, 4 parcels)
+==============================================================================
+items  : A(w=5,v=10), B(w=4,v=40), C(w=6,v=30), D(w=3,v=50)
+row\cap   0   1   2   3   4   5   6   7   8   9  10
+   none   0   0   0   0   0   0   0   0   0   0   0
+      A   0   0   0   0   0  10  10  10  10  10  10
+      B   0   0   0   0  40  40  40  40  40  50  50
+      C   0   0   0   0  40  40  40  40  40  50  70
+      D   0   0   0  50  50  50  50  90  90  90  90
+optimal value = 90, chosen = ['B', 'D']
+
+==============================================================================
+TRIP 1 - packing plan (PHASE 2b: 0/1 knapsack DP)
+==============================================================================
+loaded 10 parcels, 38.6 kg of 40 kg, total value 291
+   P0010    2.4 kg  prio 1  due   4.7 h  -> C5
+   P0015    2.2 kg  prio 1  due  12.7 h  -> C4
+   P0006    1.3 kg  prio 1  due  14.4 h  -> C11
+   P0013    9.9 kg  prio 3  due  14.8 h  -> C7
+   P0008   11.9 kg  prio 3  due  15.1 h  -> C7
+   P0007    1.2 kg  prio 2  due  16.2 h  -> C10
+   P0011    2.0 kg  prio 1  due  20.0 h  -> C8
+   P0005    4.4 kg  prio 1  due  24.8 h  -> C8
+   P0012    1.4 kg  prio 1  due  27.3 h  -> C3
+   P0002    1.9 kg  prio 1  due  36.8 h  -> C3
+(for reference, greedy-by-ratio approximation on the same pool: value 291 vs DP 291)
+
+==============================================================================
+TRIP 1 - routing (PHASE 3: Dijkstra + nearest-neighbour TSP)
+==============================================================================
+   Depot -> C10      2.63 km   via Depot-C10
+     C10 -> C3       1.15 km   via C10-C3
+      C3 -> C7       9.97 km   via C3-Depot-C7
+      C7 -> C4      16.22 km   via C7-Depot-C4
+      C4 -> C5       1.67 km   via C4-C5
+      C5 -> C8       5.17 km   via C5-C8
+      C8 -> C11     19.24 km   via C8-C1-C2-C11
+     C11 -> Depot   15.08 km   via C11-C10-Depot
+delivery order : Depot -> C10 -> C3 -> C7 -> C4 -> C5 -> C8 -> C11 -> Depot
+route length   : 71.13 km (NN before refinement: 71.13 km)
+time window    : 0.0 h -> 2.95 h; late deliveries: none
+
+==============================================================================
+SUMMARY
+==============================================================================
+trips: 3   parcels planned: 15   undeliverable: 0   unplanned: 0
+total distance: 153.15 km   late parcels: 0
+Dijkstra runs executed: 10 (cache on)
+runtime by step (ms):
+   sorting           0.05
+   knapsack_dp       1.00
+   dijkstra          0.27
+   tsp               0.11
+   TOTAL             1.71

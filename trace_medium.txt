@@ -1,0 +1,91 @@
+
+==============================================================================
+DATASET 'medium': 200 parcels, 60 nodes, 133 roads, van capacity 60 kg
+==============================================================================
+
+==============================================================================
+PHASE 2a - PRIORITISATION (merge sort: earliest deadline, then priority)
+==============================================================================
+rank     id deadline_h prio    kg  dest value
+   1  P0037        2.5    1   0.9    19    53
+   2  P0171        2.6    2  10.0    25    63
+   3  P0062        2.7    2   2.4    58    63
+   4  P0127        3.0    1  10.6    34    52
+   5  P0001        3.1    1   2.1    54    52
+   6  P0194        3.2    2  11.3    43    62
+   7  P0143        4.7    3   3.9    20    69
+   8  P0129        4.9    3   8.0    35    68
+   9  P0169        5.4    1   8.2     9    47
+  10  P0131        5.9    3   9.0    41    66
+  ... 190 more
+
+==============================================================================
+TRIP 1 - packing plan (PHASE 2b: 0/1 knapsack DP)
+==============================================================================
+loaded 23 parcels, 60.0 kg of 60 kg, total value 1108
+   P0037    0.9 kg  prio 1  due   2.5 h  -> C19
+   P0062    2.4 kg  prio 2  due   2.7 h  -> C58
+   P0001    2.1 kg  prio 1  due   3.1 h  -> C54
+   P0143    3.9 kg  prio 3  due   4.7 h  -> C20
+   P0023    6.2 kg  prio 3  due   6.0 h  -> C15
+   P0015    3.3 kg  prio 1  due   6.0 h  -> C20
+   P0138    0.5 kg  prio 1  due   6.1 h  -> C30
+   P0013    4.3 kg  prio 3  due   6.6 h  -> C56
+   P0182    3.1 kg  prio 1  due   7.7 h  -> C27
+   P0197    4.7 kg  prio 1  due   7.7 h  -> C47
+   P0047    1.6 kg  prio 3  due   8.1 h  -> C6
+   P0158    5.3 kg  prio 2  due   8.7 h  -> C59
+   P0184    2.1 kg  prio 1  due   8.8 h  -> C45
+   P0160    3.6 kg  prio 2  due   8.9 h  -> C50
+   P0199    1.2 kg  prio 3  due   9.8 h  -> C48
+   P0165    0.7 kg  prio 1  due  10.9 h  -> C44
+   P0166    1.5 kg  prio 3  due  11.6 h  -> C35
+   P0104    0.8 kg  prio 1  due  12.2 h  -> C18
+   P0147    2.6 kg  prio 1  due  12.8 h  -> C46
+   P0092    2.2 kg  prio 3  due  13.3 h  -> C46
+   P0103    1.0 kg  prio 1  due  14.5 h  -> C28
+   P0128    1.2 kg  prio 1  due  15.6 h  -> C2
+   P0175    4.8 kg  prio 2  due  15.7 h  -> C22
+(for reference, greedy-by-ratio approximation on the same pool: value 1102 vs DP 1108)
+
+==============================================================================
+TRIP 1 - routing (PHASE 3: Dijkstra + nearest-neighbour TSP)
+==============================================================================
+   Depot -> C18      4.90 km   via Depot-C18
+     C18 -> C56      5.18 km   via C18-C21-C56
+     C56 -> C46      1.58 km   via C56-C46
+     C46 -> C54      2.37 km   via C46-C54
+     C54 -> C22      3.43 km   via C54-C22
+     C22 -> C48      0.18 km   via C22-C48
+     C48 -> C6       7.02 km   via C48-C56-C46-C13-C6
+      C6 -> C50      8.22 km   via C6-C4-C50
+     C50 -> C45      9.68 km   via C50-C37-C7-C45
+     C45 -> C58      2.62 km   via C45-C58
+     C58 -> C15      6.39 km   via C58-C42-C15
+     C15 -> C20     12.75 km   via C15-C17-C16-C10-C20
+     C20 -> C44      1.65 km   via C20-C44
+     C44 -> C59      1.07 km   via C44-C59
+     C59 -> C27      2.75 km   via C59-C27
+     C27 -> C2       0.34 km   via C27-C2
+      C2 -> C28      1.84 km   via C2-C28
+     C28 -> C47      6.65 km   via C28-C2-C27-C24-C47
+     C47 -> C30      1.22 km   via C47-C30
+     C30 -> C35      1.96 km   via C30-C35
+     C35 -> C19     20.22 km   via C35-C30-C47-C24-C27-C59-C20-C55-C25-C19
+     C19 -> Depot   16.93 km   via C19-C25-C55-C20-C10-C3-Depot
+delivery order : Depot -> C18 -> C56 -> C46 -> C54 -> C22 -> C48 -> C6 -> C50 -> C45 -> C58 -> C15 -> C20 -> C44 -> C59 -> C27 -> C2 -> C28 -> C47 -> C30 -> C35 -> C19 -> Depot
+route length   : 118.95 km (NN before refinement: 118.95 km)
+time window    : 0.0 h -> 5.71 h; late deliveries: ['P0037']
+
+==============================================================================
+SUMMARY
+==============================================================================
+trips: 21   parcels planned: 200   undeliverable: 0   unplanned: 0
+total distance: 1741.55 km   late parcels: 126
+Dijkstra runs executed: 58 (cache on)
+runtime by step (ms):
+   sorting           0.29
+   knapsack_dp      17.73
+   dijkstra          1.64
+   tsp               0.26
+   TOTAL            20.75
